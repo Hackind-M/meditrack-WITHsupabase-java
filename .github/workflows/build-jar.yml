@@ -1,1 +1,28 @@
+name: Build MediTrack JAR
 
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile and package meditrack.jar
+        run: |
+          mkdir -p out
+          javac -d out src/com/meditrack/*.java
+          echo "Main-Class: com.meditrack.MediTrackApp" > manifest.txt
+          jar cfm meditrack.jar manifest.txt -C out .
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: meditrack-jar
+          path: meditrack.jar
