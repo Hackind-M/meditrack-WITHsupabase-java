@@ -2,6 +2,6 @@
   "app": "MediTrack Java",
   "version": "2.0.0",
   "artifact": "meditrack.jar",
-  "download_url": "https://github.com/Hackind-M/meditrack-supabase-java/releases/latest/download/meditrack.jar",
+  "download_url": "https://github.com/Hackind-M/meditrack-WITHsupabase-java/releases/latest/download/meditrack.jar",
   "notes": "Role-based portals (Admin, Receptionist, Nurse, Doctor, Patient) with Supabase Auth + RLS."
 }
