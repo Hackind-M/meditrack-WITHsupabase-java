@@ -1,0 +1,10 @@
+out/
+target/
+build/
+*.class
+*.jar
+.env
+.env.*
+*.keystore
+*.jks
+.DS_Store
